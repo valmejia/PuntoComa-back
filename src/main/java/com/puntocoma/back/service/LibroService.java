@@ -126,6 +126,17 @@ public class LibroService {
         return LibroResponse.de(l);
     }
 
+    /** HU-11: ajuste rápido de stock desde el inventario. */
+    @Transactional
+    public LibroResponse cambiarStock(Long id, int stock, UsuarioAutenticado actual) {
+        Libro l = libroRepository.findActivoParaActualizar(id)
+                .orElseThrow(() -> ApiException.noEncontrado("Libro no encontrado"));
+        verificarPermiso(l, actual);
+        l.setStock(stock);
+        recalcularEstado(l);
+        return LibroResponse.de(l);
+    }
+
     /** Borrado lógico; no se permite si hay préstamos activos del libro. */
     @Transactional
     public void eliminar(Long id, UsuarioAutenticado actual) {

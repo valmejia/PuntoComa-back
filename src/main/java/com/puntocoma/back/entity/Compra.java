@@ -35,6 +35,11 @@ public class Compra {
     @Column(name = "modalidad_entrega", nullable = false, length = 20)
     private ModalidadEntrega modalidadEntrega;
 
+    /** HU-10: el vendedor actualiza la entrega de los pedidos físicos. Null en compras anteriores al Sprint 4. */
+    @Enumerated(EnumType.STRING)
+    @Column(name = "estado_entrega", length = 20)
+    private EstadoEntrega estadoEntrega;
+
     /** Sólo marca y últimos 4 dígitos, nunca el número completo. Ej.: "Visa •• 4242". */
     @Column(name = "metodo_pago", nullable = false, length = 40)
     private String metodoPago;
@@ -73,6 +78,12 @@ public class Compra {
     public void setEstado(EstadoCompra estado) { this.estado = estado; }
     public ModalidadEntrega getModalidadEntrega() { return modalidadEntrega; }
     public void setModalidadEntrega(ModalidadEntrega modalidadEntrega) { this.modalidadEntrega = modalidadEntrega; }
+    /** Compras previas sin estado: las digitales se consideran entregadas y las físicas pendientes. */
+    public EstadoEntrega getEstadoEntrega() {
+        if (estadoEntrega != null) return estadoEntrega;
+        return modalidadEntrega == ModalidadEntrega.DIGITAL ? EstadoEntrega.ENTREGADA : EstadoEntrega.PENDIENTE;
+    }
+    public void setEstadoEntrega(EstadoEntrega estadoEntrega) { this.estadoEntrega = estadoEntrega; }
     public String getMetodoPago() { return metodoPago; }
     public void setMetodoPago(String metodoPago) { this.metodoPago = metodoPago; }
     public BigDecimal getSubtotal() { return subtotal; }

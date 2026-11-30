@@ -7,8 +7,12 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 public record CompraResponse(Long id, String referencia, LocalDateTime fecha, EstadoCompra estado,
-                             ModalidadEntrega modalidadEntrega, String metodoPago, BigDecimal subtotal,
-                             BigDecimal envio, BigDecimal total, int articulos, List<Item> items) {
+                             ModalidadEntrega modalidadEntrega, EstadoEntrega estadoEntrega, String metodoPago,
+                             BigDecimal subtotal, BigDecimal envio, BigDecimal total, int articulos, List<Item> items,
+                             Comprador comprador) {
+
+    /** Datos del comprador (lo usa el panel de ventas del vendedor). */
+    public record Comprador(Long id, String nombre, String email) {}
 
     /** {@code descargable}: libro digital que el comprador ya puede descargar (HU-08). */
     public record Item(Long libroId, String titulo, String autor, FormatoLibro formato, String portadaUrl,
@@ -24,7 +28,9 @@ public record CompraResponse(Long id, String referencia, LocalDateTime fecha, Es
                     digital ? (l.getArchivoTipo() != null ? l.getArchivoTipo() : ArchivoTipo.PDF) : null);
         }).toList();
         int articulos = c.getItems().stream().mapToInt(CompraItem::getCantidad).sum();
+        Usuario u = c.getUsuario();
         return new CompraResponse(c.getId(), c.getReferencia(), c.getFecha(), c.getEstado(), c.getModalidadEntrega(),
-                c.getMetodoPago(), c.getSubtotal(), c.getEnvio(), c.getTotal(), articulos, items);
+                c.getEstadoEntrega(), c.getMetodoPago(), c.getSubtotal(), c.getEnvio(), c.getTotal(), articulos, items,
+                new Comprador(u.getId(), u.getNombre(), u.getEmail()));
     }
 }

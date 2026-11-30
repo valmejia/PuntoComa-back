@@ -202,3 +202,57 @@ Content-Type: application/pdf
 ### HU-13 Historial (tipo opcional: COMPRA | PRESTAMO)
 GET {{host}}/api/historial?tipo=COMPRA
 Authorization: Bearer {{token}}
+
+### ===================== SPRINT 4 =====================
+
+### HU-09 Abrir libro en el visualizador (tipo, páginas, capítulos y posición guardada)
+GET {{host}}/api/lector/3
+Authorization: Bearer {{token}}
+
+### HU-09 Página N (EPUB: párrafos; PDF: imagen JPEG en base64)
+GET {{host}}/api/lector/3/paginas/1
+Authorization: Bearer {{token}}
+
+### HU-09 Guardar posición de lectura
+PUT {{host}}/api/lector/3/progreso
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "pagina": 5 }
+
+### Progreso de todos mis libros
+GET {{host}}/api/lector/progreso
+Authorization: Bearer {{token}}
+
+### HU-10 Panel de administración (VENDEDOR/ADMIN). periodo=MES|TRIMESTRE|ANIO o desde/hasta
+GET {{host}}/api/panel/resumen?periodo=MES
+Authorization: Bearer {{token}}
+
+### HU-10 Ventas con filtros (estado: PENDIENTE|ENVIADA|LISTA_RETIRO|ENTREGADA; formato: FISICO|DIGITAL)
+GET {{host}}/api/ventas?desde=2026-11-01&hasta=2026-11-30&estado=PENDIENTE
+Authorization: Bearer {{token}}
+
+### HU-10 Actualizar entrega de una venta física
+PUT {{host}}/api/ventas/1/entrega
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "estado": "ENVIADA" }
+
+### HU-11 Ajuste rápido de stock
+PATCH {{host}}/api/libros/1/stock
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "stock": 10 }
+
+### HU-12 Reporte PDF directo (tipo: ventas|prestamos|usuarios|inventario|general)
+GET {{host}}/api/reportes/general?periodo=MES
+Authorization: Bearer {{token}}
+
+### HU-12 Enlace temporal del reporte (para abrir en el navegador del teléfono)
+POST {{host}}/api/reportes/enlace
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "tipo": "VENTAS", "desde": "2026-11-01", "hasta": "2026-11-30" }
