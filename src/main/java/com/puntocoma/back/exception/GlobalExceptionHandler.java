@@ -49,6 +49,23 @@ public class GlobalExceptionHandler {
         return respuesta(HttpStatus.BAD_REQUEST, "Valor inválido para el parámetro '" + e.getName() + "'");
     }
 
+    @ExceptionHandler(org.springframework.web.multipart.MaxUploadSizeExceededException.class)
+    public ResponseEntity<ErrorResponse> archivoGrande(Exception e) {
+        return respuesta(HttpStatus.PAYLOAD_TOO_LARGE, "El archivo no puede pesar más de 20 MB");
+    }
+
+    @ExceptionHandler({org.springframework.web.multipart.support.MissingServletRequestPartException.class,
+            org.springframework.web.bind.MissingServletRequestParameterException.class,
+            org.springframework.web.multipart.MultipartException.class})
+    public ResponseEntity<ErrorResponse> faltaParametro(Exception e) {
+        return respuesta(HttpStatus.BAD_REQUEST, "Falta un dato obligatorio en la petición");
+    }
+
+    @ExceptionHandler(org.springframework.web.HttpMediaTypeNotSupportedException.class)
+    public ResponseEntity<ErrorResponse> tipoContenido(Exception e) {
+        return respuesta(HttpStatus.UNSUPPORTED_MEDIA_TYPE, "Tipo de contenido no soportado");
+    }
+
     @ExceptionHandler(AccessDeniedException.class)
     public ResponseEntity<ErrorResponse> accesoDenegado(AccessDeniedException e) {
         return respuesta(HttpStatus.FORBIDDEN, "No tienes permisos para realizar esta acción");

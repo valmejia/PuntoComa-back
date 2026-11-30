@@ -39,6 +39,25 @@ Los errores siempre responden `{ status, error, mensaje, errores }`.
 | GET | `/api/prestamos?estado=` | Todos los préstamos (VENDEDOR, ADMIN) | 2 |
 | PUT | `/api/prestamos/{id}/devolucion` | Registrar devolución y multa | 2 |
 
+| GET | `/api/carrito` | Ver carrito con totales | 3 |
+| POST/PUT/DELETE | `/api/carrito/items[/{id}]` | Agregar, cambiar cantidad, quitar | 3 |
+| POST | `/api/compras/checkout` | Pagar con pago simulado (402 si se rechaza) | 3 |
+| GET | `/api/compras/mias` · `/{id}` · `/digitales` | Mis compras, detalle y libros digitales | 3 |
+| POST | `/api/libros/{id}/archivo` | Subir PDF/EPUB de un libro digital (multipart) | 3 |
+| POST | `/api/descargas/{libroId}/enlace` | Enlace temporal de descarga (sólo compradores) | 3 |
+| GET | `/api/descargas/archivo?token=` | Descarga del archivo (público con token) | 3 |
+| GET | `/api/historial?tipo=` | Historial de compras y préstamos | 3 |
+
+### Pago simulado
+- No se cobra nada ni se guarda la tarjeta (sólo marca y últimos 4 dígitos).
+- Aprobada: cualquier número válido (Luhn) no vencido, por ejemplo `4242 4242 4242 4242`.
+- Rechazada: `4000 0000 0000 0002` responde 402 "fondos insuficientes".
+- El envío es gratis; los libros físicos piden modalidad `ENVIO` o `RETIRO`.
+
+### Libros digitales
+- Los archivos se guardan en la carpeta `archivos/` (configurable con `ARCHIVOS_DIR`).
+- Si un libro digital aún no tiene archivo, la descarga entrega una edición de muestra en PDF.
+
 ### Reglas de préstamo
 - Sólo libros con tipo `PRESTAMO` o `AMBOS`, con stock > 0, que no sean tuyos.
 - Plazo 1–30 días (14 por defecto); máximo 3 préstamos activos por usuario.

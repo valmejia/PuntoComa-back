@@ -10,7 +10,8 @@ public record LibroResponse(
         String isbn, String editorial, Integer anioPublicacion,
         FormatoLibro formato, TipoPublicacion tipo, BigDecimal precio,
         int stock, EstadoLibro estado, boolean disponible, String portadaUrl,
-        Publicador publicadoPor, LocalDateTime fechaPublicacion
+        Publicador publicadoPor, LocalDateTime fechaPublicacion,
+        ArchivoTipo archivoTipo, String archivoNombre, Long archivoTamano
 ) {
     public record Publicador(Long id, String nombre) {}
 
@@ -19,6 +20,7 @@ public record LibroResponse(
         return new LibroResponse(l.getId(), l.getTitulo(), l.getAutor(), l.getGenero(), l.getDescripcion(),
                 l.getIsbn(), l.getEditorial(), l.getAnioPublicacion(), l.getFormato(), l.getTipo(), l.getPrecio(),
                 l.getStock(), l.getEstado(), l.getStock() > 0, l.getPortadaUrl(),
-                new Publicador(p.getId(), p.getNombre()), l.getFechaPublicacion());
+                new Publicador(p.getId(), p.getNombre()), l.getFechaPublicacion(),
+                l.getArchivoTipo(), l.getArchivoNombre(), l.getArchivoTamano());
     }
 }
