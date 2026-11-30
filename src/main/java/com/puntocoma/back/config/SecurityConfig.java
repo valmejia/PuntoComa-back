@@ -40,7 +40,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/auth/registro", "/api/auth/login",
                                 "/api/usuarios/registro").permitAll()
-                        .requestMatchers(HttpMethod.GET, "/api/salud", "/api/publico/**", "/api/descargas/archivo", "/error").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/salud", "/api/publico/**", "/api/descargas/archivo", "/api/reportes/archivo", "/error").permitAll()
                         .requestMatchers("/api/admin/**").hasRole("ADMIN")
                         .anyRequest().authenticated())
                 .exceptionHandling(e -> e

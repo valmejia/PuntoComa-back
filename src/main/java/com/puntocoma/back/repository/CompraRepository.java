@@ -21,6 +21,11 @@ public interface CompraRepository extends JpaRepository<Compra, Long> {
     @EntityGraph(attributePaths = "items")
     Optional<Compra> findWithItemsById(Long id);
 
+    @EntityGraph(attributePaths = "items")
+    List<Compra> findByFechaGreaterThanEqualAndFechaLessThanOrderByFechaDescIdDesc(java.time.LocalDateTime desde, java.time.LocalDateTime hasta);
+
+    long countByUsuarioId(Long usuarioId);
+
     @Query("select count(ci) > 0 from CompraItem ci where ci.compra.usuario.id = :usuarioId and ci.libro.id = :libroId")
     boolean haComprado(@Param("usuarioId") Long usuarioId, @Param("libroId") Long libroId);
 

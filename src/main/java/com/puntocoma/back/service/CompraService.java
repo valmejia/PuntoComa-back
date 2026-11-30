@@ -82,6 +82,7 @@ public class CompraService {
         compra.setModalidadEntrega(modalidad);
         compra.setMetodoPago(metodoPago);
         compra.setEstado(EstadoCompra.PAGADA);
+        compra.setEstadoEntrega(modalidad == ModalidadEntrega.DIGITAL ? EstadoEntrega.ENTREGADA : EstadoEntrega.PENDIENTE);
         BigDecimal subtotal = BigDecimal.ZERO;
         for (CarritoItem ci : carrito) {
             Libro l = libros.get(ci.getLibro().getId());

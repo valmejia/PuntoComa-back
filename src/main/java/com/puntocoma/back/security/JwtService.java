@@ -72,6 +72,26 @@ public class JwtService {
                 .map(Number::longValue);
     }
 
+    /** Enlace temporal para un reporte PDF (sólo staff lo puede generar). */
+    public String generarTokenReporte(String tipo, String desde, String hasta, String generadoPor, long segundos) {
+        Date ahora = new Date();
+        return Jwts.builder()
+                .subject("reporte")
+                .claim("proposito", "reporte")
+                .claim("tipo", tipo)
+                .claim("desde", desde)
+                .claim("hasta", hasta)
+                .claim("por", generadoPor)
+                .issuedAt(ahora)
+                .expiration(new Date(ahora.getTime() + segundos * 1000))
+                .signWith(clave)
+                .compact();
+    }
+
+    public Optional<Claims> validarReporte(String token) {
+        return leer(token).filter(c -> "reporte".equals(c.get("proposito")));
+    }
+
     private Optional<Claims> leer(String token) {
         try {
             return Optional.of(Jwts.parser().verifyWith(clave).build().parseSignedClaims(token).getPayload());

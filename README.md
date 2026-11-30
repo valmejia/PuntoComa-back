@@ -48,6 +48,18 @@ Los errores siempre responden `{ status, error, mensaje, errores }`.
 | GET | `/api/descargas/archivo?token=` | Descarga del archivo (público con token) | 3 |
 | GET | `/api/historial?tipo=` | Historial de compras y préstamos | 3 |
 
+| GET | `/api/lector/{libroId}` · `/paginas/{n}` | Visualizador: info y página (EPUB texto, PDF imagen) | 4 |
+| PUT | `/api/lector/{libroId}/progreso` · GET `/api/lector/progreso` | Guardar y consultar posición de lectura | 4 |
+| GET | `/api/panel/resumen?periodo=` | Indicadores del panel (VENDEDOR, ADMIN) | 4 |
+| GET | `/api/ventas` · `/{id}` | Ventas con filtros de fecha, estado y formato | 4 |
+| PUT | `/api/ventas/{id}/entrega` | Estado de entrega de pedidos físicos | 4 |
+| PATCH | `/api/libros/{id}/stock` | Ajuste rápido de stock | 4 |
+| GET | `/api/reportes/{tipo}` · POST `/api/reportes/enlace` | Reportes PDF: ventas, préstamos, usuarios, inventario, general | 4 |
+
+### Visualizador (HU-09)
+- El servidor abre el archivo y entrega una página a la vez: EPUB como texto por capítulos, PDF como imagen.
+- La posición de lectura se guarda por usuario y libro. Un archivo dañado responde 422 con un mensaje claro.
+
 ### Pago simulado
 - No se cobra nada ni se guarda la tarjeta (sólo marca y últimos 4 dígitos).
 - Aprobada: cualquier número válido (Luhn) no vencido, por ejemplo `4242 4242 4242 4242`.
