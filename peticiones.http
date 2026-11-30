@@ -134,3 +134,71 @@ Authorization: Bearer {{token}}
 ### HU-14 Registrar devolución (lector, dueño del libro, vendedor o admin)
 PUT {{host}}/api/prestamos/1/devolucion
 Authorization: Bearer {{token}}
+
+### ===================== SPRINT 3 =====================
+
+### HU-06 Ver carrito (totales calculados por el servidor)
+GET {{host}}/api/carrito
+Authorization: Bearer {{token}}
+
+### HU-06 Agregar al carrito (cantidad opcional; digitales siempre 1)
+POST {{host}}/api/carrito/items
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "libroId": 1, "cantidad": 1 }
+
+### HU-06 Cambiar cantidad de un artículo del carrito
+PUT {{host}}/api/carrito/items/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "cantidad": 2 }
+
+### HU-06 Quitar artículo
+DELETE {{host}}/api/carrito/items/1
+Authorization: Bearer {{token}}
+
+### HU-07 Checkout con pago simulado
+# 4242 4242 4242 4242 se aprueba; 4000 0000 0000 0002 se rechaza (402).
+# modalidadEntrega (ENVIO | RETIRO) sólo es obligatoria si hay libros físicos.
+POST {{host}}/api/compras/checkout
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "modalidadEntrega": "ENVIO",
+  "pago": { "titular": "Valeria Mejia", "numero": "4242 4242 4242 4242", "vencimiento": "12/30", "cvv": "123" }
+}
+
+### Mis compras
+GET {{host}}/api/compras/mias
+Authorization: Bearer {{token}}
+
+### Detalle de una compra
+GET {{host}}/api/compras/1
+Authorization: Bearer {{token}}
+
+### HU-08 Mis libros digitales comprados
+GET {{host}}/api/compras/digitales
+Authorization: Bearer {{token}}
+
+### HU-08 Pedir enlace de descarga (válido 5 minutos); abre la "url" en el navegador
+POST {{host}}/api/descargas/3/enlace
+Authorization: Bearer {{token}}
+
+### Subir archivo PDF/EPUB de un libro digital (dueño, vendedor o admin; máx. 20 MB)
+POST {{host}}/api/libros/3/archivo
+Authorization: Bearer {{token}}
+Content-Type: multipart/form-data; boundary=limite
+
+--limite
+Content-Disposition: form-data; name="archivo"; filename="libro.pdf"
+Content-Type: application/pdf
+
+< ./libro.pdf
+--limite--
+
+### HU-13 Historial (tipo opcional: COMPRA | PRESTAMO)
+GET {{host}}/api/historial?tipo=COMPRA
+Authorization: Bearer {{token}}

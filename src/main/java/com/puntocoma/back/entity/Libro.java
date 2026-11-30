@@ -64,6 +64,20 @@ public class Libro {
     @Column(name = "fecha_publicacion")
     private LocalDateTime fechaPublicacion;
 
+    /** Archivo del libro digital (PDF o EPUB). La ruta es interna y nunca se expone en la API. */
+    @Enumerated(EnumType.STRING)
+    @Column(name = "archivo_tipo", length = 10)
+    private ArchivoTipo archivoTipo;
+
+    @Column(name = "archivo_nombre", length = 255)
+    private String archivoNombre;
+
+    @Column(name = "archivo_tamano")
+    private Long archivoTamano;
+
+    @Column(name = "archivo_ruta", length = 500)
+    private String archivoRuta;
+
     /** Borrado lógico: un libro inactivo no aparece en el catálogo. */
     @Column(nullable = false, columnDefinition = "BOOLEAN DEFAULT TRUE")
     private boolean activo = true;
@@ -113,6 +127,14 @@ public class Libro {
     public void setPublicadoPor(Usuario publicadoPor) { this.publicadoPor = publicadoPor; }
     public LocalDateTime getFechaPublicacion() { return fechaPublicacion; }
     public void setFechaPublicacion(LocalDateTime fechaPublicacion) { this.fechaPublicacion = fechaPublicacion; }
+    public ArchivoTipo getArchivoTipo() { return archivoTipo; }
+    public void setArchivoTipo(ArchivoTipo archivoTipo) { this.archivoTipo = archivoTipo; }
+    public String getArchivoNombre() { return archivoNombre; }
+    public void setArchivoNombre(String archivoNombre) { this.archivoNombre = archivoNombre; }
+    public Long getArchivoTamano() { return archivoTamano; }
+    public void setArchivoTamano(Long archivoTamano) { this.archivoTamano = archivoTamano; }
+    public String getArchivoRuta() { return archivoRuta; }
+    public void setArchivoRuta(String archivoRuta) { this.archivoRuta = archivoRuta; }
     public boolean isActivo() { return activo; }
     public void setActivo(boolean activo) { this.activo = activo; }
 }

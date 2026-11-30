@@ -43,11 +43,38 @@ public class JwtService {
                 .compact();
     }
 
-    /** Devuelve el email (subject) si el token es válido y no ha expirado. */
+    /** Devuelve el email (subject) si el token de sesión es válido y no ha expirado. */
     public Optional<String> validarYObtenerEmail(String token) {
+        return leer(token)
+                .filter(c -> c.get("proposito") == null) // un enlace de descarga no sirve como sesión
+                .map(Claims::getSubject);
+    }
+
+    /** Token corto que autoriza descargar UN libro, para usarlo en un enlace sin exponer la sesión. */
+    public String generarTokenDescarga(Long usuarioId, Long libroId, long segundos) {
+        Date ahora = new Date();
+        return Jwts.builder()
+                .subject("descarga")
+                .claim("proposito", "descarga")
+                .claim("usuarioId", usuarioId)
+                .claim("libroId", libroId)
+                .issuedAt(ahora)
+                .expiration(new Date(ahora.getTime() + segundos * 1000))
+                .signWith(clave)
+                .compact();
+    }
+
+    /** Devuelve el id del libro autorizado por un token de descarga válido. */
+    public Optional<Long> validarDescarga(String token) {
+        return leer(token)
+                .filter(c -> "descarga".equals(c.get("proposito")))
+                .map(c -> c.get("libroId", Number.class))
+                .map(Number::longValue);
+    }
+
+    private Optional<Claims> leer(String token) {
         try {
-            Claims claims = Jwts.parser().verifyWith(clave).build().parseSignedClaims(token).getPayload();
-            return Optional.ofNullable(claims.getSubject());
+            return Optional.of(Jwts.parser().verifyWith(clave).build().parseSignedClaims(token).getPayload());
         } catch (JwtException | IllegalArgumentException e) {
             return Optional.empty();
         }
